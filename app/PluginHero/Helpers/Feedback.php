@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace BeycanPress\TokenicoLite\PluginHero\Helpers;
+namespace BeycanPress\CryptoPayLite\PluginHero\Helpers;
 
 trait Feedback
 {
