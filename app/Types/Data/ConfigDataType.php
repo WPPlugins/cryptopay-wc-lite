@@ -7,7 +7,6 @@ namespace BeycanPress\CryptoPayLite\Types\Data;
 // Classes
 use BeycanPress\CryptoPayLite\Helpers;
 use BeycanPress\CryptoPayLite\Constants;
-use BeycanPress\CryptoPayLite\PluginHero\Hook;
 // Types
 use BeycanPress\CryptoPayLite\Types\AbstractType;
 
@@ -54,6 +53,12 @@ class ConfigDataType extends AbstractType
      * @var string
      */
     private string $version;
+
+    /**
+     * CryptoPay version code
+     * @var string
+     */
+    private ?string $wcProjectId;
 
     #String types
 
@@ -145,6 +150,7 @@ class ConfigDataType extends AbstractType
         $this->lang = Constants::getLangParams();
         $this->imagesUrl = Constants::getImagesUrl();
         $this->version = Helpers::getProp('pluginVersion');
+        $this->wcProjectId = Helpers::getSetting('wcProjectId');
         $this->createTransaction = boolval(Helpers::getModelByAddon($addon));
 
         $this->testnet = Helpers::getTestnetStatus();
@@ -180,7 +186,7 @@ class ConfigDataType extends AbstractType
 
         array_map(function ($wallet) use (&$walletImages, $pluginUrl): void {
             $walletImages[$wallet] = $pluginUrl . 'assets/images/wallets/' . $wallet . '.png';
-        }, ["metamask","trustwallet","bitget","okx","xdefi", "binancewallet"]);
+        }, ["metamask","trustwallet","bitget","okx","xdefi", "walletconnect"]);
 
         return (object) $walletImages;
     }
